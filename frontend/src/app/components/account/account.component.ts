@@ -1,0 +1,89 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Store } from '@ngrx/store';
+import { AppState } from 'src/app/store/app.state';
+import { selectCurrentUser } from 'src/app/store/users/users.selector';
+import { User } from 'src/app/models/user';
+import { ReadingPreferences } from 'src/app/models/reading-preferences';
+import { AccountUpdateComponent } from '../account-update/account-update.component';
+import { PreferencesService } from '../../services/preferences.service';
+import { UsersService } from '../../services/users.service';
+import { logout } from '../../store/users/users.action';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+@Component({
+    selector: 'app-account',
+    templateUrl: './account.component.html',
+    styleUrls: ['./account.component.css', './account-responsive.css'],
+    standalone: false
+})
+export class AccountComponent implements OnInit {
+    preferencesService = inject(PreferencesService);
+    usersService = inject(UsersService);
+    store = inject(Store<AppState>);
+    dialog = inject(MatDialog);
+    
+    section = 'profile';
+    preferences: ReadingPreferences | null = null;
+    preferencesStatus = '';
+    deactivateStatus = '';
+    fontSizes = [16, 18, 20, 22, 24, 26, 28, 30];
+    user: User | null = null;
+
+    constructor() {
+        this.store.select(selectCurrentUser).pipe(takeUntilDestroyed()).subscribe(user => {
+            this.user = user;
+        });
+    }
+
+    ngOnInit() {
+        this.preferencesService.getPreferences().subscribe({
+            next: preferences => this.preferences = preferences,
+            error: () => this.preferencesStatus = 'Could not load your preferences'
+        });
+    }
+
+    savePreferences(): void {
+        if (!this.preferences)
+            return;
+        const preferences: ReadingPreferences = {
+            fontFamily: this.preferences.fontFamily,
+            fontSize: this.preferences.fontSize,
+            lineHeight: this.preferences.lineHeight,
+            readingWidth: this.preferences.readingWidth,
+            theme: this.preferences.theme,
+            showHighlights: this.preferences.showHighlights
+        };
+        this.preferencesService.savePreferences(preferences).subscribe({
+            next: () => this.preferencesStatus = '',
+            error: () => this.preferencesStatus = 'Could not save your preferences'
+        });
+    }
+
+    openUserUpdateDialog() {
+        if (!this.user)
+            return;
+        this.dialog.open(AccountUpdateComponent, {
+            width: '520px',
+            data: { ...this.user }
+        });
+    }
+
+    signOut(): void {
+        this.store.dispatch(logout());
+    }
+
+    deactivateAccount(): void {
+        const confirmed = confirm('Are you sure you want to deactivate your account? You will be signed out.');
+        if (!confirmed)
+            return;
+        
+        this.deactivateStatus = 'Deactivating…';
+        this.usersService.deactivateAccount().subscribe({
+            next: () => {
+                this.deactivateStatus = '';
+                this.signOut();
+            },
+            error: () => this.deactivateStatus = 'Could not deactivate your account'
+        });
+    }
+}

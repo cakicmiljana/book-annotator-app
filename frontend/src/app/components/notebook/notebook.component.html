@@ -1,0 +1,81 @@
+<section class="page">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">A collection of your book notes and annotations</span>
+      <h1>
+        Your notebook
+      </h1>
+      
+    </div>
+    <span class="notebook-mark"><mat-icon>edit_note</mat-icon></span>
+  </header>
+  <div class="notebook-toolbar">
+    <div class="tabs">
+      <button [class.active]="tab === 'notes'" (click)="tab = 'notes'">
+        Book notes <span>{{ noteCount }}</span>
+      </button>
+      <button [class.active]="tab === 'annotations'" (click)="tab = 'annotations'">
+        Annotations <span>{{ annotationCount }}</span>
+      </button>
+    </div>
+    <label class="input-icon">
+      <mat-icon>search</mat-icon><span class="sr-only">Filter notebook</span><input [(ngModel)]="query" placeholder="Find a book or thought…">
+    </label>
+  </div>
+  <div class="note-grid" *ngIf="!loading && tab === 'notes'">
+    <article *ngFor="let entry of visibleEntries" class="note-card panel">
+      <div class="note-book">
+        <app-work-cover [workId]="entry.edition.workId" [title]="entry.edition.work.title" [author]="entry.edition.work.author">
+        </app-work-cover>
+        <div>
+          <h3>
+            {{ entry.edition.work.title }}
+          </h3>
+          <p>
+            {{ entry.edition.work.author }}
+          </p>
+          <span class="edition-label">{{ editionLabel(entry.edition) }}</span>
+        </div>
+      </div>
+      <span class="eyebrow">{{ entry.content ? 'Your book note' : 'An unwritten page' }}</span>
+      <p class="note-excerpt" [class.unwritten]="!entry.content">
+        {{ entry.content || 'What stayed with you? Start with a thought, a question, a passage worth returning to.' }}
+      </p>
+      <a class="text-link" [routerLink]="['/book-annotator', entry.edition.id]" [queryParams]="{panel: 'notes'}">{{ entry.content ? 'Continue writing' : 'Start a book note' }}<mat-icon>arrow_forward</mat-icon></a>
+    </article>
+  </div>
+  <ng-container *ngIf="!loading && tab === 'annotations'">
+    <section class="annotation-group" *ngFor="let entry of annotatedEntries">
+      <h2>
+        {{ entry.edition.work.title }}
+      </h2>
+      <span class="edition-label">{{ editionLabel(entry.edition) }}</span>
+      <div class="annotation-grid">
+        <a *ngFor="let annotation of shownAnnotations(entry)" class="collected-annotation panel" [routerLink]="['/book-annotator', entry.edition.id]" [queryParams]="{ annotation: annotation.id, offset: annotation.startOffset }"><span class="chip accent">{{ annotation.tag | titlecase }}</span>
+        <blockquote>
+          “{{ annotation.excerpt }}”
+        </blockquote>
+        <p>
+          {{ annotation.comment }}
+        </p>
+        <span class="text-link">Return to passage<mat-icon>arrow_forward</mat-icon></span></a>
+      </div>
+      <div *ngIf="entry.annotations.length > annotationsPageSize" class="annotation-more">
+        <button *ngIf="hiddenAnnotationCount(entry) > 0" class="button" (click)="showMoreAnnotations(entry)">
+          Show more ({{ hiddenAnnotationCount(entry) }} left)
+        </button>
+        <button *ngIf="shownAnnotations(entry).length > annotationsPageSize" class="button quiet" (click)="showLessAnnotations(entry)">
+          Show less
+        </button>
+      </div>
+    </section>
+    <p *ngIf="visibleEntries.length && !annotatedEntries.length" class="small muted">
+      No annotations yet.
+    </p>
+  </ng-container>
+  <app-empty-state *ngIf="loading" title="Opening your notebook…" message="Gathering your thoughts and passages.">
+  </app-empty-state>
+  <app-empty-state *ngIf="!loading && !visibleEntries.length" [title]="error ? 'Your notebook could not be opened' : 'No matching notes'" message="Try another phrase or return to your library.">
+    <a class="button" routerLink="/my-books">Back to library</a>
+  </app-empty-state>
+</section>

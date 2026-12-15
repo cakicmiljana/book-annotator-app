@@ -1,0 +1,67 @@
+.edition-row {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:22px;
+  margin-bottom:14px
+}
+
+.edition-symbol {
+  display:grid;
+  place-items:center;
+  background:var(--surface);
+  color:var(--accent);
+  width:46px;
+  height:54px
+}
+
+.edition-info {
+  flex:1
+}
+
+h3 {
+  font-size:20px;
+  margin-bottom:5px
+}
+
+p {
+  font-size:11px;
+  color:var(--muted);
+  margin:0
+}
+
+.upload-info {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-top:6px
+}
+
+.upload-info.mine {
+  color:var(--accent)
+}
+
+.upload-info mat-icon {
+  font-size:14px;
+  width:14px;
+  height:14px
+}
+
+@media(max-width:600px) {
+  .edition-row {
+    gap:15px;
+    flex-wrap:wrap
+  }
+  .edition-info {
+    min-width:65%
+  }
+  .chip {
+    display:none
+  }
+  .edition-row .button {
+    margin-left:auto
+  }
+  p span {
+    display:none
+  }
+}

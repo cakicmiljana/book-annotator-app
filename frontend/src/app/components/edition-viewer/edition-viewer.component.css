@@ -1,0 +1,146 @@
+.back-link {
+  margin-bottom:36px
+}
+
+.book-detail-header {
+  display:flex;
+  gap:52px;
+  align-items:center;
+  padding-bottom:42px
+}
+
+.book-detail-header app-work-cover {
+  width:190px
+}
+
+.detail-copy {
+  max-width:750px
+}
+
+.detail-author {
+  font:23px var(--serif);
+  color:var(--muted);
+  margin-bottom:18px
+}
+
+.language-label {
+  margin-bottom:18px
+}
+
+.metadata {
+  font-size:11px;
+  color:var(--muted);
+  gap:12px
+}
+
+.detail-description {
+  font:18px/1.7 var(--serif);
+  margin:22px 0
+}
+
+.about-layout {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:90px;
+  padding-top:38px
+}
+
+.about-layout article {
+  max-width:640px
+}
+
+.about-description {
+  font-size:21px;
+  line-height:1.7
+}
+
+.book-facts {
+  border-left:1px solid var(--line);
+  padding-left:36px
+}
+
+.book-facts h3 {
+  font-size:23px
+}
+
+dl {
+  margin:24px 0
+}
+
+dl div {
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  gap:20px;
+  font-size:12px
+}
+
+dt {
+  color:var(--muted)
+}
+
+dd {
+  margin:0;
+  text-align:right
+}
+
+.tabs a {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.tabs mat-icon {
+  font-size:13px!important
+}
+
+.editions-section {
+  padding-top:32px
+}
+
+@media(max-width:800px) {
+  .book-detail-header {
+    gap:28px
+  }
+  .book-detail-header app-work-cover {
+    width:135px
+  }
+  .about-layout {
+    gap:32px
+  }
+  .book-facts {
+    padding-left:24px
+  }
+}
+
+@media(max-width:600px) {
+  .book-detail-header {
+    align-items:flex-start;
+    gap:22px
+  }
+  .book-detail-header app-work-cover {
+    width:90px
+  }
+  .detail-copy h1 {
+    font-size:30px
+  }
+  .detail-author {
+    font-size:18px
+  }
+  .detail-description {
+    font-size:16px
+  }
+  .book-detail-header .actions .button {
+    font-size:10px
+  }
+  .about-layout {
+    grid-template-columns:1fr
+  }
+  .book-facts {
+    border-left:0;
+    padding-left:0;
+    border-top:1px solid var(--line);
+    padding-top:24px
+  }
+}

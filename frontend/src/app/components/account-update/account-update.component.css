@@ -1,0 +1,7 @@
+:host {
+  display:block
+}
+
+.dialog-content {
+  min-width:min(430px,80vw)
+}

@@ -1,0 +1,105 @@
+.account-page {
+  max-width:1150px
+}
+
+.account-layout {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:50px
+}
+
+.account-nav {
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
+
+.account-nav button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  background:transparent;
+  border:0;
+  border-left:2px solid transparent;
+  border-radius:3px;
+  font-size:12px;
+  color:var(--muted);
+  padding:14px
+}
+
+.account-nav button.active {
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent)
+}
+
+.settings-card {
+  padding:32px
+}
+
+.profile-identity {
+  margin:22px 0 30px
+}
+
+.profile-identity h2 {
+  margin-bottom:5px;
+  font-size:28px
+}
+
+.profile-identity p {
+  font-size:12px;
+  margin:0
+}
+
+.profile-details {
+  border-top:1px solid var(--line);
+  margin-bottom:26px
+}
+
+.profile-details>div {
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px
+}
+
+.profile-details span {
+  color:var(--muted)
+}
+
+.profile-details strong {
+  font-weight:500
+}
+
+.signout-card {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:25px 32px;
+  margin-top:22px
+}
+
+.signout-card h3 {
+  font-size:23px
+}
+
+.signout-card p {
+  margin:0
+}
+
+.type-preview {
+  background:var(--surface);
+  border-radius:4px;
+  padding:24px;
+  margin:24px 0;
+  font-family:var(--serif)
+}
+
+.type-preview.dark-preview {
+  background:#272421;
+  color:#eee6d8
+}

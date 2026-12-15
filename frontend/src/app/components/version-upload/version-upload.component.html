@@ -1,0 +1,67 @@
+<section class="dialog-content">
+  <header class="dialog-heading">
+    <div>
+      <span class="eyebrow">A new reading copy</span>
+      <h2>
+        Upload an edition
+      </h2>
+    </div>
+    <button class="icon-button" mat-dialog-close aria-label="Close upload dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
+  <p class="small muted">
+    {{ workId ? 'Add another edition of ' + title + '.' : 'Bring a text to your reading desk.' }}
+  </p>
+  <div class="upload-dropzone" (dragover)="$event.preventDefault()" (drop)="onDrop($event)">
+    <mat-icon>{{ file ? 'description' : 'upload_file' }}</mat-icon>
+    <h3>
+      {{ fileName || 'Choose your reading copy' }}
+    </h3>
+    <p>
+      {{ file ? 'Ready to upload.' : 'Drop a file here, or browse your files.' }}
+    </p>
+    <button class="button" (click)="fileInput.click()">
+      {{ file ? 'Choose another file' : 'Browse files' }}
+    </button>
+    <span>PDF or plain text · up to 10 MB</span><input #fileInput type="file" accept="application/pdf,text/plain,.txt" (change)="onFileSelected($event)" hidden>
+  </div>
+  <p *ngIf="fileError" class="status error" role="alert">
+    {{ fileError }}
+  </p>
+  <form #editionForm="ngForm" (ngSubmit)="uploadVersion()">
+    <div class="field-row">
+      <label *ngIf="!workId" class="field">
+        Book title<input [(ngModel)]="title" name="title" placeholder="Book title" required>
+      </label>
+      <div *ngIf="workId" class="field">
+        Book title<div class="locked-value">{{ title }}</div>
+      </div>
+      <label *ngIf="!workId" class="field">
+        Author<input [(ngModel)]="author" name="author" placeholder="Author's name" required>
+      </label>
+      <div *ngIf="workId" class="field">
+        Author<div class="locked-value">{{ author }}</div>
+      </div>
+    </div>
+    <div class="field-row">
+      <label class="field">
+        Language<input [(ngModel)]="language" name="language" placeholder="English" required>
+      </label>
+      <label class="field">
+        ISBN (optional)<input [(ngModel)]="isbn" name="isbn" placeholder="Edition ISBN">
+      </label>
+    </div>
+    <p *ngIf="errorMessage" class="status error" role="alert">
+      {{ errorMessage }}
+    </p>
+    <footer class="dialog-footer">
+      <button type="button" class="button quiet" mat-dialog-close>
+        Cancel
+      </button>
+      <button class="button primary" type="submit" [disabled]="!file || !!fileError || !editionForm.valid || uploading">
+        <mat-icon>upload_file</mat-icon>{{ uploading ? 'Uploading…' : 'Upload edition' }}
+      </button>
+    </footer>
+  </form>
+</section>

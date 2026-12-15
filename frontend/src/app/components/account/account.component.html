@@ -1,0 +1,98 @@
+<section class="page account-page">
+  <header class="page-heading">
+    <div>
+      <h1>
+        Your account
+      </h1>
+      <p>
+        Review or update your account information.
+      </p>
+    </div>
+  </header>
+  <div class="account-layout">
+    <nav class="account-nav" aria-label="Account settings">
+      <button [class.active]="section === 'profile'" (click)="section = 'profile'">
+        <mat-icon>person_outline</mat-icon>Profile
+      </button>
+      <button [class.active]="section === 'preferences'" (click)="section = 'preferences'">
+        <mat-icon>tune</mat-icon>Reading preferences
+      </button>
+    </nav>
+    <div class="account-content" *ngIf="user; else noUser">
+      <article *ngIf="section === 'profile'" class="settings-card panel">
+        <span class="eyebrow">Your profile</span>
+        <div class="profile-identity">
+          <h2>
+            {{ user.username }}
+          </h2>
+          <p class="muted">
+            {{ user.email }}
+          </p>
+        </div>
+        <div class="profile-details">
+          <div>
+            <span>Username</span><strong>{{ user.username }}</strong>
+          </div>
+          <div>
+            <span>Email address</span><strong>{{ user.email }}</strong>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button primary" (click)="openUserUpdateDialog()">
+            <mat-icon>edit</mat-icon>Edit profile
+          </button>
+        </div>
+      </article>
+      <article *ngIf="section === 'preferences'" class="settings-card panel">
+        <span class="eyebrow">
+          Choose how every book opens for you.
+        </span>
+        <h2>
+          Your reading preferences
+        </h2>
+        <ng-container *ngIf="preferences">
+          <label class="field">
+            Reading typeface<select [ngModel]="preferences.fontFamily" (ngModelChange)="preferences.fontFamily = $event; savePreferences()"><option value="serif">Literary serif</option><option value="sans">Clean sans-serif</option></select>
+          </label>
+          <label class="field">
+            Preferred appearance<select [ngModel]="preferences.theme" (ngModelChange)="preferences.theme = $event; savePreferences()"><option value="paper">Warm paper</option><option value="light">Light</option><option value="night">Night</option></select>
+          </label>
+          <label class="field">
+            Text size<select [ngModel]="preferences.fontSize" (ngModelChange)="preferences.fontSize = $event; savePreferences()"><option *ngFor="let size of fontSizes" [ngValue]="size">{{ size }}px</option></select>
+          </label>
+        </ng-container>
+        <p class="preview-label" role="status">
+          {{ preferencesStatus || 'Saved to your account. You can also change these in the reader.' }}
+        </p>
+      </article>
+      <article class="signout-card panel">
+        <div>
+          <h3>
+            Leave reading room
+          </h3>
+        </div>
+        <button class="button" (click)="signOut()">
+          Sign out<mat-icon>logout</mat-icon>
+        </button>
+      </article>
+      <article *ngIf="section === 'profile'" class="signout-card panel">
+        <div>
+          <h3>
+            Deactivate account
+          </h3>
+          <p class="small muted" *ngIf="deactivateStatus" role="status">
+            {{ deactivateStatus }}
+          </p>
+        </div>
+        <button class="button danger" (click)="deactivateAccount()">
+          Deactivate<mat-icon>person_off</mat-icon>
+        </button>
+      </article>
+    </div>
+    <ng-template #noUser>
+      <app-empty-state title="Your profile is unavailable" message="Return to the sign-in screen to continue.">
+        <a class="button" routerLink="/login">Sign in</a>
+      </app-empty-state>
+    </ng-template>
+  </div>
+</section>
